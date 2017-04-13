@@ -1,0 +1,40 @@
+# Rails Coding Guide
+
+### Rails Best Practices Checklist
+These items are collected from rails-bestpractices.com. This page should be amended to fit our team's coding standards.
+Check out [http://rails-bestpractices.com](http://rails-bestpractices.com)
+GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/railsbp/rails_best_practices)
+
+#### Views
+* [Move code into Controller](https://rails-bestpractices.com/posts/2010/07/24/move-code-into-controller/)
+* [Move code into Helper](https://rails-bestpractices.com/posts/2010/07/24/move-code-into-helper/)
+* [Move code into Model](https://rails-bestpractices.com/posts/2010/07/24/move-code-into-model/)
+
+#### Models
+* [Model logic should stay in Model](https://rails-bestpractices.com/posts/2010/07/21/move-model-logic-into-the-model/)
+* [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
+* [Use Model Association](https://rails-bestpractices.com/posts/2010/07/19/use-model-association/)
+
+#### RESTful Conventions
+* [Don't over use route customizations](https://rails-bestpractices.com/posts/2010/07/22/overuse-route-customizations/)
+* [Restrict auto-generated routes](https://rails-bestpractices.com/posts/2011/08/19/restrict-auto-generated-routes/)
+
+#### Controllers
+* [Simplify render in controllers](https://rails-bestpractices.com/posts/2010/12/12/simplify-render-in-controllers/)
+
+#### Mailer
+* [Use Multipart alternative as content_type of emails](https://rails-bestpractices.com/posts/2010/08/05/use-multipart-alternative-as-content_type-of-email/)
+
+#### General
+* [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/) for 'high traffic' tables
+* [Use Demeters](https://rails-bestpractices.com/posts/2010/07/24/the-law-of-demeter/)
+* [Use query attribute](https://rails-bestpractices.com/posts/2010/10/03/use-query-attribute/)
+* [Remove trailing whitespace](https://rails-bestpractices.com/posts/2010/12/02/remove-trailing-whitespace/)
+
+
+## Rails Style Guide
+* [Rails Style Guide](https://github.com/bbatsov/rails-style-guide/blob/master/README.md)
+* [Ruby Style Guide](https://github.com/bbatsov/ruby-style-guide/blob/master/README.md)
+
+
+
