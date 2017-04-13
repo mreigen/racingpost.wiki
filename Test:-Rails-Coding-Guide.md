@@ -7,6 +7,30 @@ Check out [http://rails-bestpractices.com](http://rails-bestpractices.com)
 
 GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/railsbp/rails_best_practices)
 
+#### General
+* [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/) for 'high traffic' tables
+* [Use Demeters](https://rails-bestpractices.com/posts/2010/07/24/the-law-of-demeter/)
+* [Use query attribute](https://rails-bestpractices.com/posts/2010/10/03/use-query-attribute/)
+* [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
+Rescuing `Exception` will also rescue `SyntaxError`, `LoadError`, and `Interrupt`
+```ruby
+begin
+  ...
+rescue Exception => e
+  ...
+end
+```
+Catch `StandardError` instead:
+```ruby
+begin
+  ...
+rescue => e
+  ...
+end
+```
+
+* [Remove trailing whitespace](https://rails-bestpractices.com/posts/2010/12/02/remove-trailing-whitespace/)
+
 #### Views
 * [Move code into Controller](https://rails-bestpractices.com/posts/2010/07/24/move-code-into-controller/)
 * [Move code into Helper](https://rails-bestpractices.com/posts/2010/07/24/move-code-into-helper/)
@@ -25,13 +49,6 @@ GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/rails
 
 #### Mailer
 * [Use Multipart alternative as content_type of emails](https://rails-bestpractices.com/posts/2010/08/05/use-multipart-alternative-as-content_type-of-email/)
-
-#### General
-* [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/) for 'high traffic' tables
-* [Use Demeters](https://rails-bestpractices.com/posts/2010/07/24/the-law-of-demeter/)
-* [Use query attribute](https://rails-bestpractices.com/posts/2010/10/03/use-query-attribute/)
-* [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
-* [Remove trailing whitespace](https://rails-bestpractices.com/posts/2010/12/02/remove-trailing-whitespace/)
 
 
 ## Rails Style Guide
@@ -65,7 +82,7 @@ def
 end
 ```
 
-Since the ```post.save``` can fail silently, we should use:
+Since the `post.save` can fail silently, we should use:
 
 ```ruby
 if post.save
@@ -73,4 +90,4 @@ if post.save
 post.save!
 ```
 
-The same goes for ```update_attributes``` and ```create``` (except that ```create``` does not return a boolean value)
+The same goes for `update_attributes` and `create` (except that `create` does not return a `boolean` value)
