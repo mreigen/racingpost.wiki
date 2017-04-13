@@ -134,5 +134,3 @@ end
 # yay, now we can use
 if user? && changes_look_good?
 ```
-
-* Don't use parentheses for if statements
