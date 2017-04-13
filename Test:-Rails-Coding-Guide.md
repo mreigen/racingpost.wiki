@@ -108,29 +108,44 @@ post.save!
 
 The same goes for `update_attributes` and `create` (except that `create` does not return a `boolean` value)
 
-* ### Use predicate methods when possible
+* ### Use predicate methods when a conditional statement is getting long
 
 Instead of
 ```ruby
 if post.category.present? && current_user.admin? && can_be_reviewed? && post.type == 'Article'
+  # do something
+end
 ```
 Do
 ```ruby
 def editable?
   post.category.present? && current_user.admin? && can_be_reviewed? && post.type == 'Article'
 end
+
+if post.editable?
+  # do something
+end
 ```
 Long conditional code can be hard to understand. When being maintained, it can slow down development speed and can be prone to errors especially if the method is not well tested in unit testing.
 
 For example
 ```ruby
-if user? && (changes_status && canceled?) || (changes && (changes_due_at || changes_start_at))
+if (user? && user.paid_customer? || user.admin?) && (changes_status && canceled?) || (changes && (changes_due_at || changes_start_at))
+  # do something
+end
 ```
 Do
 ```ruby
 def changes_look_good? # rename depending on the context, you get the idea
+  # can be broken down more depending on the context and logic
   (changes_status && canceled?) || (changes && (changes_due_at || changes_start_at))
 end
+
+def user_valid? # depends on the context
+  user? && user.paid_customer? || user.admin?
+end
 # yay, now we can use
-if user? && changes_look_good?
+if user_valid? && changes_look_good?
+  # do something
+end
 ```
