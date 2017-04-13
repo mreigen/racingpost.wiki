@@ -46,14 +46,11 @@ GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/rails
 Instead of
 ```ruby
 if !something.blank?
+if !something.nil?
 ```
 Use
 ```ruby
 if something.present?
-```
-Or
-```ruby
+# or
 if something?
 ```
-
-
