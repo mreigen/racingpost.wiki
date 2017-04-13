@@ -1,6 +1,6 @@
 # Rails Coding Guide
 
-### Rails Best Practices Checklist
+## Rails Best Practices Checklist
 These items are collected from rails-bestpractices.com. This page should be amended to fit our team's coding standards.
 
 Check out [http://rails-bestpractices.com](http://rails-bestpractices.com)
