@@ -14,7 +14,6 @@ GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/rails
 
 #### Models
 * [Model logic should stay in Model](https://rails-bestpractices.com/posts/2010/07/21/move-model-logic-into-the-model/)
-* [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
 * [Use Model Association](https://rails-bestpractices.com/posts/2010/07/19/use-model-association/)
 
 #### RESTful Conventions
@@ -31,6 +30,7 @@ GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/rails
 * [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/) for 'high traffic' tables
 * [Use Demeters](https://rails-bestpractices.com/posts/2010/07/24/the-law-of-demeter/)
 * [Use query attribute](https://rails-bestpractices.com/posts/2010/10/03/use-query-attribute/)
+* [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
 * [Remove trailing whitespace](https://rails-bestpractices.com/posts/2010/12/02/remove-trailing-whitespace/)
 
 
@@ -54,3 +54,23 @@ if something.present?
 # or
 if something?
 ```
+
+* [Check the return value of '#save', or use '#save!'](https://rails-bestpractices.com/posts/2012/11/02/check-the-return-value-of-save-otherwise-use-save/)
+
+Instead of
+```ruby
+def
+  ...
+  post.save
+end
+```
+
+Since the ```post.save``` can fail silently, we should use:
+
+```ruby
+if post.save
+# or
+post.save!
+```
+
+The same goes for ```update_attributes``` and ```create``` (except that ```create``` does not return a boolean value)
