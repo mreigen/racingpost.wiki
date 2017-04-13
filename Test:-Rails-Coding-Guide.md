@@ -39,4 +39,21 @@ GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/rails
 * [Ruby Style Guide](https://github.com/bbatsov/ruby-style-guide/blob/master/README.md)
 
 
+## In general
+
+* Use query attribute
+
+Instead of
+```ruby
+if !something.blank?
+```
+Use
+```ruby
+if something.present?
+```
+Or
+```ruby
+if something?
+```
+
 
