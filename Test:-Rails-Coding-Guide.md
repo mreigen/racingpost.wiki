@@ -8,9 +8,39 @@ Check out [http://rails-bestpractices.com](http://rails-bestpractices.com)
 GitHub: [http://github.com/railsbp/rails_best_practices](http://github.com/railsbp/rails_best_practices)
 
 #### General
-* [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/) for 'high traffic' tables
+* [Add Db Index](https://rails-bestpractices.com/posts/2010/07/24/always-add-db-index/). For 'high traffic' tables, the foreign keys should be indexed.
 * [Use Demeters](https://rails-bestpractices.com/posts/2010/07/24/the-law-of-demeter/)
+
+Instead of
+```ruby
+post.category.name
+post.category.type
+```
+Use
+```ruby
+class Post < ActiveRecord::Base
+  belongs_to :category
+  delegate :name, :type, :to => :user, :prefix => true
+end
+
+# now we can use
+post.category_name
+post.category_type
+```
 * [Use query attribute](https://rails-bestpractices.com/posts/2010/10/03/use-query-attribute/)
+
+Instead of
+```ruby
+if !something.blank?
+if !something.nil?
+```
+Use
+```ruby
+if something.present?
+# or
+if something?
+```
+
 * [Don't rescue Exception](https://rails-bestpractices.com/posts/2012/11/01/don-t-rescue-exception-rescue-standarderror/)
 Rescuing `Exception` will also rescue `SyntaxError`, `LoadError`, and `Interrupt`
 ```ruby
@@ -57,20 +87,6 @@ end
 
 
 ## In general
-
-* Use query attribute
-
-Instead of
-```ruby
-if !something.blank?
-if !something.nil?
-```
-Use
-```ruby
-if something.present?
-# or
-if something?
-```
 
 * [Check the return value of '#save', or use '#save!'](https://rails-bestpractices.com/posts/2012/11/02/check-the-return-value-of-save-otherwise-use-save/)
 
